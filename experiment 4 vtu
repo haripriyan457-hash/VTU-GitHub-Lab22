@@ -1,0 +1,49 @@
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project (master)
+$ cd ~/my-project
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project (master)
+$ git clone ^[[200~https://github.com/haripriyan457-hash/VTU-GitHub-Lab.git
+Cloning into 'VTU-GitHub-Lab'...
+fatal: protocol '?[200~https' is not supported
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project (master)
+$ git clone https://github.com/haripriyan457-hash/VTU-GitHub-Lab22.git
+Cloning into 'VTU-GitHub-Lab22'...
+remote: Enumerating objects: 15, done.
+remote: Counting objects: 100% (15/15), done.
+remote: Compressing objects: 100% (12/12), done.
+remote: Total 15 (delta 3), reused 3 (delta 0), pack-reused 0 (from 0)
+Receiving objects: 100% (15/15), done.
+Resolving deltas: 100% (3/3), done.
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project (master)
+$ cd ^C
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project (master)
+$ cd VTU-GitHub-Lab22
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project/VTU-GitHub-Lab22 (main)
+$ ls
+ dot.txt  'experiment 1'  'experiment 1 vtu'  'experiment 2 vtu'  'experiment 7 vtu'
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project/VTU-GitHub-Lab22 (main)
+$ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project/VTU-GitHub-Lab22 (main)
+$ git log --oneline
+63888f2 (HEAD -> main, origin/main, origin/HEAD) Create experiment 7 vtu
+5e80a87 Create experiment 2 vtu
+1839f39 Create experiment 1 vtu
+dde99e5 Create experiment 1
+7e23f0f Initial commit
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project/VTU-GitHub-Lab22 (main)
+$ git branch -a
+* main
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/main
+
