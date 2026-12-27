@@ -1,0 +1,46 @@
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project (master)
+$ cd ~/my-project
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project (master)
+$ git status
+On branch master
+Your branch is ahead of 'origin/main' by 1 commit.
+  (use "git push" to publish your local commits)
+
+nothing to commit, working tree clean
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project (master)
+$ git log --oneline
+d118afa (HEAD -> master, feature-branch) Added feature file
+ac42ffc (origin/main) Add Program 1
+969e85b Initial commit
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project (master)
+$ git tag v1.0
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project (master)
+$ git tag
+v1.0
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project (master)
+$ git show v1.0
+commit d118afa3fe7957f13ee314bae12c657c001bc41f (HEAD -> master, tag: v1.0, feature-branch)
+Author: Haripriya <haripriya.n457@gmail.com>
+Date:   Sun Dec 27 17:25:33 2026 +0530
+
+    Added feature file
+
+diff --git a/feature.txt b/feature.txt
+new file mode 100644
+index 0000000..7c7988a
+--- /dev/null
++++ b/feature.txt
+@@ -0,0 +1 @@
++This is a feature branch change
+diff --git a/my-project b/my-project
+new file mode 160000
+index 0000000..7e23f0f
+--- /dev/null
++++ b/my-project
+@@ -0,0 +1 @@
++Subproject commit 7e23f0f11d2f76de9ccd635a70dd55d9213ac2b7
