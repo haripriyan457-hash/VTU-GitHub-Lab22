@@ -1,0 +1,73 @@
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project (feature-branch)
+$ mkdir prog10
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project (feature-branch)
+$ cd prog10
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project/prog10 (feature-branch)
+$ git init
+Initialized empty Git repository in C:/Users/Admin/my-project/prog10/.git/
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project/prog10 (master)
+$ git config --global user.name "Haripriya"
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project/prog10 (master)
+$ git config
+error: no action specified
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project/prog10 (master)
+$ git config -- global user.email "haripriya.n457@gmail.com"
+error: key does not contain a section: global
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project/prog10 (master)
+$ git config --global user.email "haripriya.n457@gmail.com"
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project/prog10 (master)
+$ echo "First version" >file.txt
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project/prog10 (master)
+$ git add .
+warning: in the working copy of 'file.txt', LF will be replaced by CRLF the next time Git touches it
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project/prog10 (master)
+$ git commit -m "first commit"
+[master (root-commit) e716aa1] first commit
+ 1 file changed, 1 insertion(+)
+ create mode 100644 file.txt
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project/prog10 (master)
+$ echo "Second version" >file.txt
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project/prog10 (master)
+$ git add .
+warning: in the working copy of 'file.txt', LF will be replaced by CRLF the next time Git touches it
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project/prog10 (master)
+$ git commit -m "second commit"
+[master 2ff7312] second commit
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project/prog10 (master)
+$ git log --oneline
+2ff7312 (HEAD -> master) second commit
+e716aa1 first commit
+                                  
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project/prog10 (master)
+$ git revert e716aa1
+CONFLICT (modify/delete): file.txt deleted in (empty tree) and modified in HEAD.  Version HEAD of file.txt left in tree.
+error: could not revert e716aa1... first commit
+hint: After resolving the conflicts, mark them with
+hint: "git add/rm <pathspec>", then run
+hint: "git revert --continue".
+hint: You can instead skip this commit with "git revert --skip".
+hint: To abort and get back to the state before "git revert",
+hint: run "git revert --abort".
+hint: Disable this message with "git config set advice.mergeConflict false"
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project/prog10 (master|REVERTING)
+$ git revert --abort
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project/prog10 (master)
+$ git log --oneline
+2ff7312 (HEAD -> master) second commit
+e716aa1 first commit
