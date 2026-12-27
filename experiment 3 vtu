@@ -1,0 +1,86 @@
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project (master)
+$ cd ~/my-project
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project (master)
+$ git checkout feature-branch
+Switched to branch 'feature-branch'
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project (feature-branch)
+$ echo "This is my stashed changes" >>feature.txt
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project (feature-branch)
+$ git status
+On branch feature-branch
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   feature.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project (feature-branch)
+$ git stash
+warning: in the working copy of 'feature.txt', LF will be replaced by CRLF the next time Git touches it
+Saved working directory and index state WIP on feature-branch: 40eac28 edited a file
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project (feature-branch)
+$ git stash list
+stash@{0}: WIP on feature-branch: 40eac28 edited a file
+stash@{1}: WIP on feature-branch: 1db172f committed restore changes
+stash@{2}: WIP on feature-branch: d118afa Added feature file
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project (feature-branch)
+$ git checkout master
+Switched to branch 'master'
+Your branch is ahead of 'origin/main' by 6 commits.
+  (use "git push" to publish your local commits)
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project (master)
+$ git checkout feature-branch
+Switched to branch 'feature-branch'
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project (feature-branch)
+$ git stash apply
+On branch feature-branch
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   feature.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project (feature-branch)
+$ git status
+On branch feature-branch
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   feature.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project (feature-branch)
+$ git add .
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project (feature-branch)
+$ git commit -m "Committed restore changes"
+[feature-branch 555ffc2] Committed restore changes
+ 1 file changed, 1 insertion(+)
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project (feature-branch)
+$ git log --oneline
+555ffc2 (HEAD -> feature-branch) Committed restore changes
+40eac28 edited a file
+3e806b0 edited a file
+4d6a1b5 Committed restore changes
+1db172f committed restore changes
+d118afa (tag: v1.0) Added feature file
+ac42ffc (origin/main) Add Program 1
+969e85b Initial commit
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project (feature-branch)
+$ git status
+On branch feature-branch
+nothing to commit, working tree clean
+
+      
