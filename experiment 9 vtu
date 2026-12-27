@@ -1,0 +1,75 @@
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project/prog10/prog9 (master)
+$ mkdir prog9
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project/prog10/prog9 (master)
+$ cd prog9
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project/prog10/prog9/prog9 (master)
+$ git init
+Initialized empty Git repository in C:/Users/Admin/my-project/prog10/prog9/prog9/.git/
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project/prog10/prog9/prog9 (master)
+$ git config user.name "Preethi"
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project/prog10/prog9/prog9 (master)
+$ git config user.email "Preethigeorge11@gmail.com"
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project/prog10/prog9/prog9 (master)
+$ echo "Git project started" >project.txt
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project/prog10/prog9/prog9 (master)
+$ git add .
+warning: in the working copy of 'project.txt', LF will be replaced by CRLF the next time Git touches it
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project/prog10/prog9/prog9 (master)
+$ git commit -m "Initial commit"
+[master (root-commit) 9d5ba02] Initial commit
+ 1 file changed, 1 insertion(+)
+ create mode 100644 project.txt
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project/prog10/prog9/prog9 (master)
+$ git log
+commit 9d5ba028402d7555d041d799b4055dc02c071f05 (HEAD -> master)
+Author: Preethi <haripriya.n457@gmail.com>
+Date:   Sun Dec 27 21:25:22 2026 +0530
+
+    Initial commit
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project/prog10/prog9/prog9 (master)
+$ git show 9d5ba02
+commit 9d5ba028402d7555d041d799b4055dc02c071f05 (HEAD -> master)
+Author: Preethi <haripriya.n457@gmail.com>
+Date:   Sun Dec 27 21:25:22 2026 +0530
+
+    Initial commit
+
+diff --git a/project.txt b/project.txt
+new file mode 100644
+index 0000000..6a53c32
+--- /dev/null
++++ b/project.txt
+@@ -0,0 +1 @@
++Git project started
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project/prog10/prog9/prog9 (master)
+$ git log --author="Preethi" --since="2026-12-01" --until="2026-12-31"
+commit 9d5ba028402d7555d041d799b4055dc02c071f05 (HEAD -> master)
+Author: Preethi <haripriya.n457@gmail.com>
+Date:   Sun Dec 27 21:25:22 2026 +0530
+
+    Initial commit
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project/prog10/prog9/prog9 (master)
+$ git commit --amend --reset-author --no-edit
+[master 82c36a5] Initial commit
+ 1 file changed, 1 insertion(+)
+ create mode 100644 project.txt (only if forgotten to change the email)
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project/prog10/prog9/prog9 (master)
+$ git log -n 5
+commit 82c36a5241fafa7d64e91a07adbecb7a8ad32a59 (HEAD -> master)
+Author: Preethi <Preethigeorge11@gmail.com>
+Date:   Sun Dec 27 21:31:59 2026 +0530
+
+    Initial commit
+
