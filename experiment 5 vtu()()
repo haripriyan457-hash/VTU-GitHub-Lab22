@@ -1,0 +1,51 @@
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project/VTU-GitHub-Lab22 (main)
+$ cd ~/my-project/VTU-GitHub-Lab22
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project/VTU-GitHub-Lab22 (main)
+$ git branch
+* main
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project/VTU-GitHub-Lab22 (main)
+$ git log --oneline
+63888f2 (HEAD -> main) Create experiment 7 vtu
+5e80a87 Create experiment 2 vtu
+1839f39 Create experiment 1 vtu
+dde99e5 Create experiment 1
+7e23f0f Initial commit
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project/VTU-GitHub-Lab22 (main)
+$ git fetch origin
+remote: Enumerating objects: 4, done.
+remote: Counting objects: 100% (4/4), done.
+remote: Compressing objects: 100% (3/3), done.
+remote: Total 3 (delta 1), reused 0 (delta 0), pack-reused 0 (from 0)
+Unpacking objects: 100% (3/3), 2.52 KiB | 172.00 KiB/s, done.
+From https://github.com/haripriyan457-hash/VTU-GitHub-Lab22
+   ef33b1e..6efd04c  main       -> origin/main
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project/VTU-GitHub-Lab22 (main)
+$ git branch -r
+  origin/HEAD -> origin/main
+  origin/main
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project/VTU-GitHub-Lab22 (main)
+$ git rebase origin/main
+Successfully rebased and updated refs/heads/main.
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project/VTU-GitHub-Lab22 (main)
+$ git log --oneline
+6efd04c (HEAD -> main, origin/main, origin/HEAD) Create experiment 5 vtu
+ef33b1e Create experiment 4 vtu
+63888f2 Create experiment 7 vtu
+5e80a87 Create experiment 2 vtu
+1839f39 Create experiment 1 vtu
+dde99e5 Create experiment 1
+7e23f0f Initial commit
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project/VTU-GitHub-Lab22 (main)
+$ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
