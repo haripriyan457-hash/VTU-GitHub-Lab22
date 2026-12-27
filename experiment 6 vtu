@@ -1,0 +1,57 @@
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project (master)
+$ cd ~/my-project
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project (master)
+$ git checkout feature-branch
+Switched to branch 'feature-branch'
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project (feature-branch)
+$ echo "Updated feature content" >>feature.txt
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project (feature-branch)
+$ git add .
+warning: in the working copy of 'feature.txt', LF will be replaced by CRLF the next time Git touches it
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project (feature-branch)
+$ git commit -m "edited a file"
+[feature-branch 40eac28] edited a file
+ 1 file changed, 1 insertion(+)
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project (feature-branch)
+$ git checkout master
+warning: unable to rmdir 'VTU-GitHub-Lab': Directory not empty
+warning: unable to rmdir 'VTU-GitHub-Lab22': Directory not empty
+Switched to branch 'master'
+Your branch is ahead of 'origin/main' by 1 commit.
+  (use "git push" to publish your local commits)
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project (master)
+$ git merge feature-branch --no-ff -m "Merge : Integrated feature-branch into master"
+Merge made by the 'ort' strategy.
+ VTU-GitHub-Lab   | 1 +
+ VTU-GitHub-Lab22 | 1 +
+ feature.txt      | 4 ++++
+ 3 files changed, 6 insertions(+)
+ create mode 160000 VTU-GitHub-Lab
+ create mode 160000 VTU-GitHub-Lab22
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project (master)
+$ git log --oneline --graph
+*   f9d7391 (HEAD -> master) Merge : Integrated feature-branch into master
+|\
+| * 40eac28 (feature-branch) edited a file
+| * 3e806b0 edited a file
+| * 4d6a1b5 Committed restore changes
+| * 1db172f committed restore changes
+|/
+* d118afa (tag: v1.0) Added feature file
+* ac42ffc (origin/main) Add Program 1
+* 969e85b Initial commit
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project (master)
+$ git status
+On branch master
+Your branch is ahead of 'origin/main' by 6 commits.
+  (use "git push" to publish your local commits)
+
+nothing to commit, working tree clean
