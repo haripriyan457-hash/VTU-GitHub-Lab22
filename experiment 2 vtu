@@ -1,0 +1,100 @@
+$ cd ~/my-project
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project (main)
+$ git branch
+* main
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project (main)
+$ git branch feature-branch
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project (main)
+$ git checkout feature-branch
+Switched to branch 'feature-branch'
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project (feature-branch)
+$ echo "This is a feature branch change" >feature.txt
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project (feature-branch)
+$ git add .
+warning: in the working copy of 'feature.txt', LF will be replaced by CRLF the next time Git touches it
+warning: adding embedded git repository: my-project
+hint: You've added another git repository inside your current repository.
+hint: Clones of the outer repository will not contain the contents of
+hint: the embedded repository and will not know how to obtain it.
+hint: If you meant to add a submodule, use:
+hint:
+hint:   git submodule add <url> my-project
+hint:
+hint: If you added this path by mistake, you can remove it from the
+hint: index with:
+hint:
+hint:   git rm --cached my-project
+hint:
+hint: See "git help submodule" for more information.
+hint: Disable this message with "git config set advice.addEmbeddedRepo false"
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project (feature-branch)
+$ git commit -m "Added feature file"
+[feature-branch d118afa] Added feature file
+ 2 files changed, 2 insertions(+)
+ create mode 100644 feature.txt
+ create mode 160000 my-project
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project (feature-branch)
+$ git checkout master
+error: pathspec 'master' did not match any file(s) known to git
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project (feature-branch)
+$ git checkout master
+error: pathspec 'master' did not match any file(s) known to git
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project (feature-branch)
+$ git branch
+* feature-branch
+  main
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project (feature-branch)
+$ git log --oneline
+d118afa (HEAD -> feature-branch) Added feature file
+ac42ffc (origin/main, main) Add Program 1
+969e85b Initial commit
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project (feature-branch)
+$ git status
+On branch feature-branch
+nothing to commit, working tree clean
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project (feature-branch)
+$ git checkout main
+warning: unable to rmdir 'my-project': Directory not empty
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project (main)
+$ git merge feature-branch
+Updating ac42ffc..d118afa
+Fast-forward
+ feature.txt | 1 +
+ my-project  | 1 +
+ 2 files changed, 2 insertions(+)
+ create mode 100644 feature.txt
+ create mode 160000 my-project
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project (main)
+$ git branch
+  feature-branch
+* main
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project (main)
+$ git log --oneline
+d118afa (HEAD -> main, feature-branch) Added feature file
+ac42ffc (origin/main) Add Program 1
+969e85b Initial commit
+
+Admin@DESKTOP-6B8TPNU UCRT64 ~/my-project (main)
+$ git status
+On branch main
+Your branch is ahead of 'origin/main' by 1 commit.
+  (use "git push" to publish your local commits)
+
+nothing to commit, working tree clean
